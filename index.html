@@ -100,6 +100,17 @@
       const topPanel = document.querySelector('#top-panel');
       const runButton = document.querySelector('#run-button');
       const statusButton = document.querySelector('#status-button');
+	  const speedButton = document.querySelector('#speed-button');
+	  speedButton.addEventListener('click', () => {
+    currentSpeed += 100; // กด 1 ครั้ง จะเพิ่มความเร็วขึ้นทีละ 100
+    
+    // สั่งอัปเดตค่า speed ไปที่ตัว shaft
+    shaft.setAttribute('spin-control', 'speed', currentSpeed);
+    
+    // เปลี่ยนข้อความบนปุ่มเพื่อบอกความเร็วปัจจุบัน
+    speedButton.textContent = 'ความเร็ว: ' + currentSpeed;
+  });
+});
 
       let running = true;
       let warning = false;
@@ -148,6 +159,7 @@
   <div id="controls">
     <button id="run-button" type="button">หยุดมอเตอร์</button>
     <button id="status-button" type="button">จำลองคำเตือน</button>
+	<button id="speed-button" type="button" style="background: #00b0ff; color: white;">เพิ่มความเร็ว</button>
   </div>
 
   <a-scene
